@@ -254,7 +254,11 @@ async function checkout(req, env, url, store, products) {
     if (p.ship_date && (!shipDate || p.ship_date > shipDate)) shipDate = p.ship_date;
     const name = p.variants.length > 1 ? `${p.title} — ${v.title}` : p.title;
     const image = p.images?.[0] ? (/^https?:/.test(p.images[0]) ? p.images[0] : `${site}/${p.images[0]}`) : null;
-    lines.push({ quantity: qty, adjustable_quantity: { enabled: true, minimum: 1, maximum: 10 }, price_data: { currency: store.currency, unit_amount: price, product_data: { name, ...(p.ship_date ? { description: `Pre-order: ships ${fmtDate(p.ship_date, store.locale)}` } : {}), ...(image ? { images: [image] } : {}), metadata: { product: p.id, variant: v.id } } } });
+    // No `adjustable_quantity`. The cart is where a fan sets how many; everything after payment
+    // (the order, the packing slip, the stock count, the ticket codes, a refund) reads the
+    // quantity written into `metadata.items` below. Letting Stripe's page change it meant a fan
+    // could pay for four and be recorded, packed and ticketed for one.
+    lines.push({ quantity: qty, price_data: { currency: store.currency, unit_amount: price, product_data: { name, ...(p.ship_date ? { description: `Pre-order: ships ${fmtDate(p.ship_date, store.locale)}` } : {}), ...(image ? { images: [image] } : {}), metadata: { product: p.id, variant: v.id } } } });
     meta.push(`${p.id}:${v.id}:${qty}`);
   }
   if (soldOut.length) return bad(`Sold out while it sat in the cart: ${soldOut.map((s) => s.title).join(", ")}. It's been taken out; the rest is still there.`, 409, { soldOut });
