@@ -1,6 +1,26 @@
 // Shared helpers: used by the build (Node) and the Worker (Cloudflare). No dependencies.
 
-export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/**
+ * The security headers every page of the store carries, written once.
+ *
+ * Two things send them, and both read this object so they cannot drift apart: `src/build.mjs`
+ * writes them into `dist/_headers`, which Cloudflare applies to STATIC files only, and the Worker
+ * puts them on every page it renders itself (the store pages, /orders, /tickets, the admin). The
+ * policy is what keeps the store free of third-party scripts: nothing loads from anywhere but
+ * the store, images may come from https, forms may post to https (Stripe), nothing may frame it.
+ * Loosen it only if the band asks for something that needs it, and know what it lets in.
+ */
+export const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  "Content-Security-Policy": "default-src 'self'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self' https:; frame-ancestors 'none'; base-uri 'self'",
+};
+
+/** dist/_headers: those headers on every static file, and a year's cache on the images. */
+export const headersFile = () => `/*\n${Object.entries(SECURITY_HEADERS).map(([k, v]) => `  ${k}: ${v}\n`).join("")}/images/*\n  Cache-Control: public, max-age=31536000, immutable\n`;
+
+export const esc = (s) =>String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 /** Money in the store's currency, from an integer amount in the smallest unit (cents). */
 export function money(cents, currency = "usd", locale = "en-US") {

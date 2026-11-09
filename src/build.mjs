@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, copyFileSyn
 import { join, dirname, extname, basename } from "node:path";
 import { createHash } from "node:crypto";
 import { deflateSync } from "node:zlib";
-import { validate, merchJson, lookCss, FONTS } from "./lib.mjs";
+import { validate, merchJson, lookCss, FONTS, headersFile } from "./lib.mjs";
 import { indexPage, productPage, cartPage, thanksPage, shippingPage, notFoundPage, rss, sitemap } from "./templates.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -61,7 +61,9 @@ const redirects = existsSync(join(root, "redirects.txt")) ? readFileSync(join(ro
 // Shopify-style paths without the trailing slash, and its collection pages, land on the right place.
 redirects.push("/collections/all / 301", "/collections/* / 301", "/products/:id /products/:id/ 301", "/cart /cart/ 301");
 write("_redirects", redirects.join("\n") + "\n");
-write("_headers", `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self' https:; frame-ancestors 'none'; base-uri 'self'\n/images/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
+// The static files' headers. The pages themselves are rendered by the Worker, which sends the same
+// SECURITY_HEADERS on each one; Cloudflare does not apply this file to a Worker's own responses.
+write("_headers", headersFile());
 
 // Styles and script. The look (colours, corners, heading case, a font) comes from store.json
 // through lookCss(), which the Worker also applies at request time so a change in the admin shows

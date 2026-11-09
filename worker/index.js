@@ -2,7 +2,7 @@
 // It renders every page from store.json + products.json + the band's live edits, and answers:
 // POST /api/checkout · GET /api/session · GET /api/stock · POST /api/restock · POST /api/webhook · GET /api/wants · /api/setup
 // plus /admin (the band), /orders (a buyer's lookup), /tickets (a fan's tickets) and /img (uploaded pictures).
-import { isLive, variantAvailable, variantPrice, regionFor, fmtDate, merchJson, lookCss } from "../src/lib.mjs";
+import { isLive, variantAvailable, variantPrice, regionFor, fmtDate, merchJson, lookCss, SECURITY_HEADERS } from "../src/lib.mjs";
 import { indexPage, productPage, cartPage, thanksPage, shippingPage, notFoundPage, rss, sitemap } from "../src/templates.mjs";
 import { handleAdmin, currentAdmin, timingSafeEqual, bump } from "./admin.js";
 import { recordOrder, ordersForEmail, orderRows } from "./orders.js";
@@ -15,7 +15,10 @@ export { stripe, keyProblem, form, StripeError };
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const bad = (error, status = 400, extra = {}) => json({ error, ...extra }, status);
-const html = (body, status = 200, headers = {}) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", ...headers } });
+// Every page the Worker renders carries the same security headers the static files get from
+// dist/_headers. Cloudflare applies _headers to static assets only, so until this was here the
+// Content-Security-Policy guarded the script and the stylesheet and none of the pages.
+const html = (body, status = 200, headers = {}) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", ...SECURITY_HEADERS, ...headers } });
 
 export default {
   async fetch(req, env0) {
@@ -95,7 +98,7 @@ async function styles(req, env, store) {
    shown them anyway, and never an address or a phone number. The point is that a confused
    buyer reaches the band instead of their bank. */
 async function lookup(req, env, url, store) {
-  const page = (body, status = 200) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Your order · ${escapeHtmlLite(store.name)}</title><link rel="stylesheet" href="/site.css"></head><body><div class="top"><a class="wm" href="/">${escapeHtmlLite(store.name)}</a></div><main class="prose" style="padding:0 20px">${body}</main></body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+  const page = (body, status = 200) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Your order · ${escapeHtmlLite(store.name)}</title><link rel="stylesheet" href="/site.css"></head><body><div class="top"><a class="wm" href="/">${escapeHtmlLite(store.name)}</a></div><main class="prose" style="padding:0 20px">${body}</main></body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", ...SECURITY_HEADERS } });
 
   const help = `<p>Can't find it, or something's wrong with the order? Write to <a href="mailto:${escapeHtmlLite(store.email ?? "")}">${escapeHtmlLite(store.email ?? "the band")}</a> and a person will answer. Please do that before asking your bank: we can fix it, and a bank dispute takes months and costs us both.</p>`;
 
@@ -135,7 +138,7 @@ async function ticketsPage(req, env, url, store, live) {
   .fine{color:#aaa;font-size:.88rem}
   a{color:#9ab6ff}
   </style>`;
-  const page = (body, status = 200) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tickets · ${escapeHtmlLite(store.name)}</title>${css}</head><body><main>${body}</main></body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+  const page = (body, status = 200) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tickets · ${escapeHtmlLite(store.name)}</title>${css}</head><body><main>${body}</main></body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", ...SECURITY_HEADERS } });
 
   if (req.method !== "POST") return page(`<h1>Your tickets</h1><p class="fine">Type the email you bought them with. Save this page to your phone before you leave for the show, so you have it if there's no signal at the door.</p><form method="post"><input type="email" name="email" required placeholder="you@example.com" autocomplete="email" aria-label="Your email"><button type="submit">Show my tickets</button></form>`);
 
@@ -156,7 +159,7 @@ async function setup(req, env, url, store) {
   const key = url.searchParams.get("key") ?? "";
   const byKey = !!env.ADMIN_KEY && timingSafeEqual(key, env.ADMIN_KEY);
   const bySession = env.DEMO_ADMIN === "1" || (await currentAdmin(req, env, store).catch(() => null));
-  if (!byKey && !bySession) return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Store setup</title><body style="font:16px/1.5 ui-sans-serif,system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem"><h1 style="font-size:1.4rem">This page is for whoever runs the store</h1><p>Sign in at <a href="/admin">/admin</a> and open Setup there, or add <code>?key=</code> and your admin password to this address.</p>`, { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+  if (!byKey && !bySession) return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Store setup</title><body style="font:16px/1.5 ui-sans-serif,system-ui,sans-serif;max-width:32rem;margin:3rem auto;padding:0 1rem"><h1 style="font-size:1.4rem">This page is for whoever runs the store</h1><p>Sign in at <a href="/admin">/admin</a> and open Setup there, or add <code>?key=</code> and your admin password to this address.</p>`, { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...SECURITY_HEADERS } });
   if (url.searchParams.get("format") === "json") { const r = await setupChecks(env, url, store); return json({ ready: r.ready, checks: r.checks.map(({ name, ok, detail }) => ({ name, ok, detail })) }); }
   return Response.redirect(`${url.origin}/admin/setup${byKey && !bySession ? `?key=${encodeURIComponent(key)}` : ""}`, 302);
 }

@@ -7,6 +7,7 @@ import { listOrders, getOrder, ticketByCode, backfillTicketIndex } from "../orde
 import { ticketProducts, ticketsForOrder, verifyCode, admit, showOver, headcount, showStatus, showOff, allocationOf } from "../tickets.js";
 import { parsePrice, uniqueId } from "./products.js";
 import { slug } from "../../src/shopify.mjs";
+import { SECURITY_HEADERS } from "../../src/lib.mjs";
 
 export async function showsScreen(req, env, url, store, products, me, demo, tok, hint) {
   const path = url.pathname;
@@ -143,7 +144,7 @@ export async function doorScreen(req, env, url, store, products, me, demo, tok) 
     .count{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0;color:#aaa;font-size:.9rem}
     .top{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;margin:0 0 10px}
   </style>`;
-  const pg = (body, status = 200) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Door</title>${css}</head><body><main><p class="top"><a href="/admin/shows">← Shows</a><a href="/admin">Admin</a></p>${body}</main></body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+  const pg = (body, status = 200) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Door</title>${css}</head><body><main><p class="top"><a href="/admin/shows">← Shows</a><a href="/admin">Admin</a></p>${body}</main></body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", ...SECURITY_HEADERS } });
 
   const form = async (msg = "") => {
     // How many are in the room. A fire marshal asks for this number, and a settlement starts

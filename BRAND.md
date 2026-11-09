@@ -71,8 +71,9 @@ remain, which you can override in `:root` as normal.
 **Rules worth keeping** when you or an agent rewrite the look, because they are why the
 store is fast, private and hard to break:
 
-- No third-party scripts, fonts or pixels. The Content-Security-Policy in `src/build.mjs`
-  enforces it; if something needs loosening, you are usually adding a tracker.
+- No third-party scripts, fonts or pixels. The Content-Security-Policy in `src/lib.mjs`
+  (`SECURITY_HEADERS`) enforces it on every page; if something needs loosening, you are usually
+  adding a tracker.
 - **Keep the hooks the script needs.** Mostly `data-` attributes, but three class names are
   load-bearing too: `.sz` (a size button) and `.sz.out` (a sold-out one), `.buy` (where the
   sold-out line gets inserted), and `.soldout` (that line). Inside a `.sz` label the script

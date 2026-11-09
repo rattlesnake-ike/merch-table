@@ -1,6 +1,7 @@
 /* The admin's shell: one page frame, one nav, the small helpers every screen uses.
    Built for a phone in one hand first, then a laptop. No framework, no build step. */
 import { freshCookie } from "../live.js";
+import { SECURITY_HEADERS } from "../../src/lib.mjs";
 
 export const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const money = (c, store) => new Intl.NumberFormat(store.locale ?? "en-US", { style: "currency", currency: (store.currency ?? "usd").toUpperCase(), minimumFractionDigits: c % 100 === 0 ? 0 : 2 }).format((c ?? 0) / 100);
@@ -18,8 +19,8 @@ export function adminNav(here = "", back = null, store = null) {
   return `<nav class="anav"><div class="brand"><a class="wm" href="/admin">${escapeHtml(store?.name ?? "Store")}</a><a class="out" href="/" target="_blank" rel="noopener">See the store ↗</a></div><div class="tabs">${links}</div>${back ? `<a class="back" href="${back.href}">← ${escapeHtml(back.label)}</a>` : ""}</nav>`;
 }
 
-/** An HTML response from the admin: never cached, never indexed. */
-export const html = (body, status = 200, headers = {}) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", ...headers } });
+/** An HTML response from the admin: never cached, never indexed, and under the store's security headers (src/lib.mjs). */
+export const html = (body, status = 200, headers = {}) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", ...SECURITY_HEADERS, ...headers } });
 /** After a write: redirect, and hand the browser the versions it just wrote so it reads its own change. */
 export const saved = (location, hint, fresh) => new Response("", { status: 302, headers: { location, "set-cookie": freshCookie({ ...(hint ?? {}), ...(fresh ?? {}) }), "cache-control": "no-store" } });
 
