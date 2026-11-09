@@ -1,6 +1,6 @@
 {
   "name": "merch-table",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "A band's own merch store: static pages on your own domain, a cart, Stripe Checkout, free hosting. No platform, no rent, no tracking.",
   "type": "module",
   "private": true,
