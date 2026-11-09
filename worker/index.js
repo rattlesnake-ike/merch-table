@@ -397,7 +397,11 @@ async function webhook(req, env) {
       await recordOrder(env, full, lineItems);
     }
     if (s.payment_status === "paid" && env.STOCK) {
-      const done = await env.STOCK.get(`order:${s.id}`); // idempotent: Stripe retries
+      // Idempotent: Stripe retries. The mark has its OWN key. It used to be `order:<id>`, which is
+      // where recordOrder (just above) keeps the order itself, so the mark always looked set and no
+      // sale was ever counted against stock or a ticket allocation; and where storage was slow to
+      // show the new record, the "1" below was written over the order.
+      const done = await env.STOCK.get(`counted:${s.id}`);
       if (!done) {
         for (const part of String(s.metadata?.items ?? "").split(",").filter(Boolean)) {
           const [p, v, q] = part.split(":");
@@ -409,7 +413,7 @@ async function webhook(req, env) {
           if (prod?.bundle && typeof variant?.stock === "number") targets.push([p, v]);
           for (const [tp, tv] of targets) { const k = soldKey(tp, tv); await env.STOCK.put(k, String(Number((await env.STOCK.get(k)) ?? 0) + Number(q || 1))); }
         }
-        await env.STOCK.put(`order:${s.id}`, "1", { expirationTtl: 60 * 60 * 24 * 30 });
+        await env.STOCK.put(`counted:${s.id}`, "1", { expirationTtl: 60 * 60 * 24 * 30 });
       }
     }
   }

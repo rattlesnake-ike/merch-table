@@ -165,6 +165,7 @@ scripts/          import-shopify.mjs, check.mjs
 - No third-party scripts. The Content-Security-Policy header only allows this site and the Stripe redirect. Blocking every tracker changes nothing.
 - Secrets never touch the repo. `ADMIN_KEY` is a Cloudflare secret; `.dev.vars` is git-ignored. The Stripe key you paste in Setup is kept in storage encrypted (AES-GCM) under a key derived from `ADMIN_KEY`, the same secret that already guards the whole store; set `STRIPE_SECRET_KEY` as a Cloudflare secret instead if you prefer, and it wins. The session secret is derived from `ADMIN_KEY` too (`SESSION_SECRET` overrides); the webhook secret the store registers for itself is kept in storage (`STRIPE_WEBHOOK_SECRET` overrides).
 - Webhook signatures are checked (HMAC, five-minute window), and each order is counted once even when Stripe retries.
+- **If your store went up before version 1.2.1,** its paid orders were recorded but not taken off what's left: the mark that stops a retried order from counting twice shared a storage key with the order itself. After you update, type the real number left for each limited size under **Products**, and for each show still on sale lower **You may sell** by the tickets already sold (search **Orders** for the show). You do this once.
 - Photos uploaded in the admin are shrunk in the browser before upload and served from your own address with a year-long cache.
 
 ## Limits, honestly

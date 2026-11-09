@@ -115,6 +115,33 @@ test("the quantity a fan pays for is the quantity the store records: Stripe's pa
 
 // --- the webhook: an order is kept, counted once, and remembers what it was paid ----------------
 
+test("a paid order counts against stock once, and its order record survives", async () => {
+  // The bug: the webhook's counted-once mark used the key the order record is kept under
+  // (`order:<id>`). The record is written first, so the mark always looked set and no sale was
+  // ever counted against stock or a ticket allocation; and where storage was slow to show the
+  // record, the mark ("1", 30 days) was written over the order itself.
+  const p = builtProducts.find((x) => !x.bundle && x.variants.some((v) => typeof v.stock === "number"));
+  const v = p.variants.find((x) => typeof x.stock === "number");
+  const session = { id: "cs_test_stock", object: "checkout.session", payment_status: "paid", payment_intent: "pi_stock", amount_total: 2 * (v.price ?? p.price), currency: "usd", customer_details: { email: "fan@example.com", name: "A Fan" }, metadata: { items: `${p.id}:${v.id}:2` } };
+  const s = fakeStripe({ sessions: { [session.id]: session }, lineItems: { [session.id]: list(line(p.id, v.id, 2, session.amount_total)) } });
+  const kv = fakeKV(); const env = { STRIPE_SECRET_KEY: SK, STRIPE_WEBHOOK_SECRET: WHSEC, STOCK: kv };
+  const event = { id: "evt_1", type: "checkout.session.completed", data: { object: session } };
+  const first = await withStripe(s, () => worker.fetch(delivery(event), env));
+  assert.equal(first.status, 200);
+  assert.equal(kv.raw.get(`sold:${p.id}:${v.id}`), "2", "two sold");
+  const order = JSON.parse(kv.raw.get(`order:${session.id}`));
+  assert.equal(typeof order, "object", "the order record is still the order");
+  assert.equal(order.email, "fan@example.com");
+  await withStripe(s, () => worker.fetch(delivery({ ...event, id: "evt_1_retry" }), env));   // Stripe retries
+  assert.equal(kv.raw.get(`sold:${p.id}:${v.id}`), "2", "a retried delivery is not counted again");
+
+  // Storage slow to show the order record it has just been given: the order must still be the order.
+  const slow = fakeKV({ lagging: ["order:"] });
+  await withStripe(s, () => worker.fetch(delivery({ ...event, id: "evt_1_slow" }), { ...env, STOCK: slow }));
+  slow.converge();
+  assert.equal(JSON.parse(slow.raw.get(`order:${session.id}`)).email, "fan@example.com", "nothing is written over the order record");
+});
+
 test("a new order records what each line was paid, promotion code included", async () => {
   // Two Friday tickets listed at $18 and a shirt at $30, with a 20% promotion code: Stripe's line
   // items say $28.80 and $24.00. That is what the order must remember.
