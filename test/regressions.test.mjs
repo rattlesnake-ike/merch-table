@@ -438,3 +438,19 @@ test("a demo in test mode says so, rather than looking like a real shop", () => 
   const src = readFileSync(new URL("../worker/stripe.js", import.meta.url), "utf8");
   assert.match(src, /Checkout isn't connected yet: \$\{problem\}/);
 });
+
+// --- Order and ticket lookups keep no IP ---
+import storeWorker from "../worker/index.js";
+
+test("an order or ticket lookup keeps no IP address in its rate-limit bucket", async () => {
+  // The bug: `lookup:<ip>` held the raw address for an hour; every other counter hashes its subject.
+  const written = [];
+  const kv = { get: async () => null, put: async (k) => { written.push(k); }, delete: async () => {} };
+  for (const path of ["/orders", "/tickets"]) {
+    const res = await storeWorker.fetch(new Request(`https://store.example${path}`, { method: "POST", headers: { "cf-connecting-ip": "203.0.113.7", "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ email: "fan@example.com" }) }), { STOCK: kv });
+    assert.equal(res.status, 200, path);
+  }
+  const buckets = written.filter((k) => k.startsWith("lookup:"));
+  assert.equal(buckets.length, 2, "both lookups are still rate-limited");
+  for (const k of buckets) assert.ok(!k.includes("203.0.113.7"), `${k} holds the address`);
+});
