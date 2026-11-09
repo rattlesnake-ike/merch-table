@@ -388,7 +388,14 @@ async function webhook(req, env) {
     const s = ev.data.object;
     // Keep the order before anything else: this is the band's only record outside Stripe,
     // and it is what answers "where is my thing" without either side guessing.
-    if (s.payment_status === "paid") await recordOrder(env, await stripe(env, "GET", `/checkout/sessions/${s.id}`).catch(() => s));
+    // The line items come too, so the order records what each line was PAID for (after any promotion
+    // code, with its tax): a refund goes by that, never by today's price (worker/refunds.js). They are
+    // their own call so that if it fails the order is still kept, and a refund asks Stripe again.
+    if (s.payment_status === "paid") {
+      const full = await stripe(env, "GET", `/checkout/sessions/${s.id}`).catch(() => s);
+      const lineItems = await stripe(env, "GET", `/checkout/sessions/${s.id}/line_items?limit=100&expand[]=data.price.product`).catch(() => null);
+      await recordOrder(env, full, lineItems);
+    }
     if (s.payment_status === "paid" && env.STOCK) {
       const done = await env.STOCK.get(`order:${s.id}`); // idempotent: Stripe retries
       if (!done) {

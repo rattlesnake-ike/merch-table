@@ -28,10 +28,12 @@ export const isLiveKey = (k) => String(k ?? "").startsWith("sk_live_");
 
 export class StripeError extends Error { constructor(m, status) { super(m); this.status = status; } }
 
-export async function stripe(env, method, path, body) {
+/** `idempotencyKey`: Stripe runs a POST once per key, and answers a repeat (within 24 hours) with the
+ *  first result instead of doing it again. Anything that moves money back gets one. */
+export async function stripe(env, method, path, body, { idempotencyKey } = {}) {
   const problem = keyProblem(env.STRIPE_SECRET_KEY);
   if (problem) throw new StripeError(`Checkout isn't connected yet: ${problem}`, 503);
-  const res = await fetch(`https://api.stripe.com/v1${path}`, { method, headers: { authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "content-type": "application/x-www-form-urlencoded", "stripe-version": STRIPE_VERSION }, body: body ? form(body) : undefined });
+  const res = await fetch(`https://api.stripe.com/v1${path}`, { method, headers: { authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "content-type": "application/x-www-form-urlencoded", "stripe-version": STRIPE_VERSION, ...(idempotencyKey ? { "idempotency-key": idempotencyKey } : {}) }, body: body ? form(body) : undefined });
   const j = await res.json().catch(() => ({}));
   if (!res.ok) {
     console.error("stripe", res.status, JSON.stringify(j.error ?? j));

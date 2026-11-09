@@ -68,7 +68,9 @@ export async function showsScreen(req, env, url, store, products, me, demo, tok,
     const st = showStatus(p);
     const n = sold[`${p.id}:${p.variants[0]?.id}`] ?? 0;
     const alloc = allocationOf(p);
-    const preview = demo ? { refunded: [], total: 0, failed: [] } : await refundShow(env, p.id, products, { dryRun: true }).catch((e) => ({ refunded: [], failed: [{ why: e.message }], total: 0 }));
+    // What would be refunded is only shown for a called-off show, so it is only worked out for one: it
+    // can ask Stripe what an older order paid (worker/refunds.js), and that should not happen on every view.
+    const preview = demo || st.state !== "cancelled" ? { refunded: [], total: 0, failed: [] } : await refundShow(env, p.id, products, { dryRun: true }).catch((e) => ({ refunded: [], failed: [{ why: e.message }], total: 0 }));
     const owed = preview.refunded.length;
     return wrap(`<header class="bar"><h1>${escapeHtml(p.show.title ?? p.title)}</h1><a class="ghost" href="/products/${encodeURIComponent(p.id)}/" target="_blank" rel="noopener">On the store ↗</a></header>
       ${url.searchParams.get("saved") ? notice("Saved. It's live for you now, and for everyone within a minute.", "ok") : ""}

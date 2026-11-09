@@ -15,8 +15,23 @@ const K = {
   ticket: (code) => `tcode:${String(code).toUpperCase().replace(/[^0-9A-Z]/g, "")}`,
 };
 
-/** Everything the band and the bank need, kept small and readable. */
-export async function recordOrder(env, session) {
+/**
+ * What each line of an order was PAID for, from Stripe's list of the session's line items.
+ * `amount_total` is after any promotion code and with the line's tax, in the smallest unit; the
+ * store's product and size come from the metadata checkout puts on every line. Null when the list
+ * is missing, cut short, or has a line it cannot name: a refund then asks Stripe again rather
+ * than guess (worker/refunds.js).
+ */
+export function paidLines(list) {
+  const data = list?.data;
+  if (!Array.isArray(data) || !data.length || list.has_more) return null;
+  const lines = data.map((li) => ({ product: li.price?.product?.metadata?.product ?? null, variant: li.price?.product?.metadata?.variant ?? null, qty: Number(li.quantity) || 0, paid: Number(li.amount_total) }));
+  return lines.every((l) => l.product && Number.isInteger(l.paid) && l.paid >= 0) ? lines : null;
+}
+
+/** Everything the band and the bank need, kept small and readable. `lineItems` is Stripe's list of
+ *  the session's line items (expanded to their products), the record of what each line was paid. */
+export async function recordOrder(env, session, lineItems = null) {
   if (!env.STOCK) return;
   const m = session.metadata ?? {};
   const o = {
@@ -30,6 +45,7 @@ export async function recordOrder(env, session) {
     phone: session.customer_details?.phone ?? null,
     ship: session.collected_information?.shipping_details ?? session.shipping_details ?? null,
     items: m.items ?? "",
+    lines: paidLines(lineItems ?? session.line_items),
     goods: m.goods ?? "",
     buyer: m.buyer ?? "",
     orderNo: m.order_no ?? "",
