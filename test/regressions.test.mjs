@@ -426,7 +426,7 @@ test("a demo in test mode says so, rather than looking like a real shop", () => 
   // Isaac: "It should pretend it's working for the demo. I gave you a Stripe key."
   // Right call — the key is sk_test_, so checkout can run end to end and no money can move.
   // But a store that takes a card and says nothing would be lying to whoever is trying it.
-  const store = JSON.parse(readFileSync(new URL("../store.json", import.meta.url), "utf8"));
+  const store = DEMO_STORE;   // the notice moved from store.json, which every band copies, to the demo's own file
   assert.match(store.demo_banner ?? "", /TEST mode/, "a demo taking cards must say it is a demo");
   assert.match(store.demo_banner ?? "", /no money moves/, "say plainly that nothing is charged");
   assert.match(store.demo_banner ?? "", /4242 4242 4242 4242/, "give them a card that works");
@@ -441,6 +441,7 @@ test("a demo in test mode says so, rather than looking like a real shop", () => 
 
 // --- Order and ticket lookups keep no IP ---
 import storeWorker from "../worker/index.js";
+import { DEMO_STORE } from "../worker/demo.js";
 
 test("an order or ticket lookup keeps no IP address in its rate-limit bucket", async () => {
   // The bug: `lookup:<ip>` held the raw address for an hour; every other counter hashes its subject.
