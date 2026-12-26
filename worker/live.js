@@ -18,9 +18,13 @@
      whsec_ out of a dashboard. An env value always wins over a stored one. */
 import store0 from "../store.json" with { type: "json" };
 import products0 from "../products.json" with { type: "json" };
+import { DEMO_STORE } from "./demo.js";
 import { validate } from "../src/lib.mjs";
 
 export const PLACEHOLDER = /(^|@)(example\.(com|org|net)|yourband|changeme)/i;
+
+/** The name every copy of the template starts with. Setup asks for the real one. */
+export const UNNAMED = /^\s*(your band)?\s*$/i;
 
 /** The public address of this store: SITE_URL if the band set one, else wherever the request came in. */
 export const siteOf = (env, url) => (env.SITE_URL || url.origin).replace(/\/$/, "");
@@ -85,7 +89,7 @@ export const STORE_FIELDS = ["name", "tagline", "description", "email", "homepag
 /** store.json with the band's live settings on top. The contact address falls back to the owner. */
 export async function liveStore(env, hint) {
   const over = (await readRecord(env, "store", hint)) ?? {};
-  const s = { ...store0 };
+  const s = { ...store0, ...(env.DEMO_ADMIN === "1" ? DEMO_STORE : {}) };
   for (const k of STORE_FIELDS) if (over[k] !== undefined) s[k] = over[k];
   const owner = ownersOf(s, env)[0];
   if ((!s.email || PLACEHOLDER.test(s.email)) && owner) s.email = owner;

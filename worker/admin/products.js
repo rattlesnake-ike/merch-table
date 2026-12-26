@@ -2,7 +2,7 @@
 import { adminNav, html, page, money, escapeHtml, imgSrc, currencySign, notice, field, text, select, saved } from "./ui.js";
 import { saveProducts, removeProduct, putImage, rememberRemoteImage, IMAGE_TYPES, MAX_IMAGE_BYTES, soldCounts, sampleIds } from "../live.js";
 import { convertShopifyCsv, slug } from "../../src/shopify.mjs";
-import { variantAvailable, isLive, fmtDate } from "../../src/lib.mjs";
+import { variantAvailable, isLive, fmtDate, offsetAt } from "../../src/lib.mjs";
 
 export const MAX_PRICE = 100000 * 100;   // $100,000: a typo guard, not a limit anyone will meet
 /** Read a typed price. Returns whole cents, or null if it isn't a sane positive amount.
@@ -61,7 +61,7 @@ export async function productsScreen(req, env, url, store, products, me, demo, t
       if (Number(req.headers.get("content-length") ?? 0) > 40 * 1024 * 1024) return fail("Those photos are too big", "Try fewer at a time.", "/admin/new", 413);
       const form = await req.formData();
       if (!(await checkTok(form))) return stale("/admin/new");
-      const r = await readProductForm(form, env, store, null, products, {});
+      const r = await readProductForm(form, env, store, null, products, {}, req.cf?.timezone);
       if (r.error) return fail(r.error.title, r.error.detail, "/admin/new");
       const w = await saveProducts(env, store, [...products, r.product], who, `added ${r.product.title}`);
       if (!w.ok) return fail("Couldn't save", w.error, "/admin/new", 500);
@@ -166,7 +166,7 @@ export async function productsScreen(req, env, url, store, products, me, demo, t
       const form = await req.formData();
       if (!(await checkTok(form))) return stale(back);
       const sold = await soldCounts(env, [p]);
-      const r = await readProductForm(form, env, store, p, products, sold);
+      const r = await readProductForm(form, env, store, p, products, sold, req.cf?.timezone);
       if (r.error) return fail(r.error.title, r.error.detail, back);
       const w = await saveProducts(env, store, products.map((x) => (x.id === id ? r.product : x)), who, describe(p, r.product, store));
       if (!w.ok) return fail("Couldn't save", w.error, back, 500);
@@ -218,7 +218,7 @@ function productFields(p, store, sections, sold) {
 }
 
 /* ---------- reading a product form, for a new product or an existing one ---------- */
-export async function readProductForm(form, env, store, existing, products, sold = {}) {
+export async function readProductForm(form, env, store, existing, products, sold = {}, zone = "") {
   const title = String(form.get("title") ?? "").trim().slice(0, 200);
   if (!title) return { error: { title: "It needs a name", detail: "Give the product a name fans will recognise." } };
   const cents = parsePrice(form.get("price"));
@@ -234,7 +234,7 @@ export async function readProductForm(form, env, store, existing, products, sold
   const shipDate = String(form.get("ship_date") ?? "").trim();
   next.ship_date = /^\d{4}-\d{2}-\d{2}$/.test(shipDate) ? shipDate : undefined;
   const liveRaw = String(form.get("live_at") ?? "").trim();
-  if (liveRaw) { const d = new Date(liveRaw); if (Number.isNaN(d.getTime())) return { error: { title: "That date didn't look right", detail: "Pick the date and time the drop opens." } }; next.live_at = liveRaw.length === 16 ? `${liveRaw}:00` : liveRaw; } else delete next.live_at;
+  if (liveRaw) { const d = new Date(liveRaw); if (Number.isNaN(d.getTime())) return { error: { title: "That date didn't look right", detail: "Pick the date and time the drop opens." } }; next.live_at = existing?.live_at?.slice(0, 16) === liveRaw ? existing.live_at /* untouched: keep the clock it was set on, even if the band is travelling */ : liveRaw.length === 16 ? `${liveRaw}:00${offsetAt(liveRaw, zone)}` : liveRaw; } else delete next.live_at;
 
   // Sizes: existing ones keep their id, become sold out when unticked, and take a remaining count.
   if (existing) next.variants = existing.variants.map((v) => {

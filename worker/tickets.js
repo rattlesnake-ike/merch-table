@@ -54,7 +54,7 @@ export function ticketsLeft(p, sold) {
 /** Doors close: a show in the past cannot be sold. */
 export function showOver(p, now = Date.now()) {
   if (!p.show?.date) return false;
-  const end = new Date(`${p.show.date}T${p.show.doors_close ?? "23:59"}:00${p.show.utc_offset ?? ""}`);
+  const end = new Date(`${p.show.date}T${p.show.doors_close ?? "23:59"}:00${p.show.utc_offset || "-12:00"}`);   // no offset saved: over once that date has ended everywhere, never at 7pm in New York
   return Number.isFinite(end.getTime()) ? end.getTime() < now : false;
 }
 

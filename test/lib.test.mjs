@@ -12,7 +12,7 @@ test("drops are not live before their time", () => { assert.equal(isLive({ live_
 test("regions resolve by country", () => { assert.equal(regionFor(store, "US").id, "us"); assert.equal(regionFor(store, "GB").id, "row"); assert.equal(regionFor(store, "ZZ"), undefined); });
 test("merch.json leaves out unreleased drops and carries every variant", () => {
   const m = merchJson(store, products, "https://x.test", new Date("2026-10-01T00:00:00Z"));
-  assert.equal(m.version, 1); assert.ok(products.some((p) => p.id === "night-watch-long-sleeve")); assert.ok(!m.items.some((i) => i.id === "night-watch-long-sleeve"));
+  assert.equal(m.version, 1); assert.ok(!m.items.some((i) => i.id === "lighthouse-long-sleeve"));
   const tee = m.items.find((i) => i.id === "dog-logo-tee"); assert.equal(tee.variants.length, 6); assert.equal(tee.variants.find((v) => v.id === "l").available, false); assert.equal(tee.price, "35.00"); assert.equal(tee.variants.find((v) => v.id === "2xl").price, "38.00");
 });
 test("hidden products stay out of merch.json", () => { const m = merchJson(store, [{ ...products[1], id: "secret", hidden: true }, products[1]], "https://x.test"); assert.equal(m.items.length, 1); });

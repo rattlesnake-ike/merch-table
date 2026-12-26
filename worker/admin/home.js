@@ -2,7 +2,7 @@
    what is running low, what changed. Every number links to the place it is fixed. */
 import { adminNav, html, page, money, escapeHtml, when, imgSrc, notice } from "./ui.js";
 import { listOrders } from "../orders.js";
-import { soldCounts, recentChanges, sampleIds, webhookSecret, PLACEHOLDER } from "../live.js";
+import { soldCounts, recentChanges, sampleIds, webhookSecret, PLACEHOLDER, UNNAMED } from "../live.js";
 import { keyProblem } from "../stripe.js";
 import { variantAvailable } from "../../src/lib.mjs";
 
@@ -24,7 +24,7 @@ export async function homeScreen(req, env, url, store, products, me, demo, tok, 
     }
   }
   const changes = demo ? [] : await recentChanges(env, 8);
-  const todo = demo ? 0 : (keyProblem(env.STRIPE_SECRET_KEY) ? 1 : 0) + ((await webhookSecret(env, hint)) ? 0 : 1) + (!store.email || PLACEHOLDER.test(store.email) ? 1 : 0);
+  const todo = demo ? 0 : (keyProblem(env.STRIPE_SECRET_KEY) ? 1 : 0) + ((await webhookSecret(env, hint)) ? 0 : 1) + (!store.email || PLACEHOLDER.test(store.email) ? 1 : 0) + (UNNAMED.test(store.name ?? "") ? 1 : 0);
   const samples = sampleIds(products).length;
   const keyQ = me.byKey ? `?key=${encodeURIComponent(me.byKey)}` : "";
   const hidden = `<input type="hidden" name="_t" value="${tok}">${me.byKey ? `<input type="hidden" name="key" value="${escapeHtml(me.byKey)}">` : ""}`;
@@ -57,8 +57,8 @@ export async function homeScreen(req, env, url, store, products, me, demo, tok, 
 export function demoOrders(store) {
   const d = (h) => new Date(Date.now() - h * 3600e3).toISOString();
   return [
-    { id: "demo1", at: d(3), paid: true, total: 5300, currency: store.currency, email: "ana@example.com", name: "Ana Reyes", goods: "Dog logo tee — M; Silent Night, Loud Dog cassette", items: "dog-logo-tee:m:1,loud-dog-cassette:one:1", status: "to pack", ship: { address: { line1: "41-20 Skillman Ave", city: "Sunnyside", state: "NY", postal_code: "11104", country: "US" } } },
-    { id: "demo2", at: d(26), paid: true, total: 2800, currency: store.currency, email: "tom@example.com", name: "Tom Okafor", goods: "Silent Night, Loud Dog LP (carpet red)", items: "loud-dog-lp:red:1", shipsOn: "2027-07-23", status: "to pack", ship: { address: { line1: "12 Rue Oberkampf", city: "Paris", postal_code: "75011", country: "FR" } } },
-    { id: "demo3", at: d(70), paid: true, total: 4800, currency: store.currency, email: "lee@example.com", name: "Lee Park", goods: "Loud Dog bundle: LP + tee — L", items: "loud-dog-bundle:red-l:1", status: "shipped", shippedAt: d(40), carrier: "USPS", tracking: "9400111899223197428490", ship: { address: { line1: "77 Ocean Pkwy", city: "Brooklyn", state: "NY", postal_code: "11218", country: "US" } } },
+    { id: "demo1", at: d(3), paid: true, total: 5300, currency: store.currency, email: "ana@example.com", name: "Ana Reyes", goods: "Dog logo tee — M; Harbor Lights cassette", items: "dog-logo-tee:m:1,harbor-lights-cassette:one:1", status: "to pack", ship: { address: { line1: "41-20 Skillman Ave", city: "Sunnyside", state: "NY", postal_code: "11104", country: "US" } } },
+    { id: "demo2", at: d(26), paid: true, total: 2800, currency: store.currency, email: "tom@example.com", name: "Tom Okafor", goods: "Harbor Lights LP (sea-glass green)", items: "harbor-lights-lp:green:1", shipsOn: "2027-11-13", status: "to pack", ship: { address: { line1: "12 Rue Oberkampf", city: "Paris", postal_code: "75011", country: "FR" } } },
+    { id: "demo3", at: d(70), paid: true, total: 4800, currency: store.currency, email: "lee@example.com", name: "Lee Park", goods: "Harbor Lights bundle: LP + tee — L", items: "harbor-lights-bundle:tee-l:1", status: "shipped", shippedAt: d(40), carrier: "USPS", tracking: "9400111899223197428490", ship: { address: { line1: "77 Ocean Pkwy", city: "Brooklyn", state: "NY", postal_code: "11218", country: "US" } } },
   ];
 }

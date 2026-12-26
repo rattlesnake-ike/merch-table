@@ -9,7 +9,7 @@ import { recordOrder, ordersForEmail, orderRows } from "./orders.js";
 import { paymentUri, qrSvg, COINS } from "./coins.js";
 import { isTicket, ticketsForOrder, ticketHtml, usedAt, showOver, showOff } from "./tickets.js";
 import { liveProducts, liveStore, siteOf, serveImage, webhookSecret, sessionSecret, builtProducts, freshHint, withStripeKey, soldKey, soldCount, getLogo } from "./live.js";
-import { stripe, keyProblem, form, StripeError } from "./stripe.js";
+import { stripe, keyProblem, isLiveKey, form, StripeError } from "./stripe.js";
 import { setupChecks } from "./setup.js";
 export { stripe, keyProblem, form, StripeError };
 
@@ -186,6 +186,7 @@ async function coinRequest(req, env, url, store, products) {
     const p = products.find((x) => x.id === it.product);
     const v = p?.variants.find((x) => x.id === it.variant);
     if (!p || !v || p.hidden || !isLive(p)) return bad("Something in the cart isn't on the table any more.");
+    if (p.sample) return bad(`${p.title} is a sample from the template, so it can't be bought.`);   // coins are always real money
     if (isTicket(p) && (showOver(p) || showOff(p))) return bad(`${p.show.title ?? p.title} isn't on sale.`);
     cents += variantPrice(p, v) * Math.max(1, Math.min(10, Number(it.qty) || 1));
   }
@@ -248,6 +249,8 @@ async function checkout(req, env, url, store, products) {
     // Selling a ticket to a show that has been called off takes money for nothing. Refuse it here,
     // server-side, so no stale page or cached cart can put a fan through checkout for a dead night.
     if (isTicket(p) && showOff(p)) return bad(`${p.show.title ?? p.title} was called off, so it can't be bought.`);
+    // The template's made-up products exist to look at. Once real cards are charged, nobody may pay for one.
+    if (p.sample && isLiveKey(env.STRIPE_SECRET_KEY)) return bad(`${p.title} is a sample from the template, so it can't be bought. Remove it from the cart and try again.`);
     const sold = await soldCount(env, p.id, v.id);
     if (!variantAvailable(v, sold) || (typeof v.stock === "number" && v.stock - sold < qty)) { soldOut.push({ product: p.id, variant: v.id, title: `${p.title}${p.variants.length > 1 ? ` (${v.title})` : ""}` }); continue; }
     const price = variantPrice(p, v); subtotal += price * qty;

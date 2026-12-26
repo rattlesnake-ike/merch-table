@@ -19,14 +19,15 @@ How the code fits together:
 - `src/templates.mjs` is the HTML of every page as plain functions. The Worker renders them per request from the live data (`worker/index.js`); `src/build.mjs` also writes them into `dist/` so `npm run dev` and a static preview work. `src/lib.mjs` holds `lookCss()` (the band's colours, corners, type) and `pageConfig()` (what `site.js` needs on every page), used by both.
 - `worker/index.js` is the server: pages, `/api/checkout` (prices every line from the live catalogue, never from the browser), `/api/session`, `/api/stock`, `/api/restock`, `/api/webhook`, `/api/wants`, `/img/*` (photos uploaded in the admin, kept in KV).
 - `worker/admin.js` is the admin's door (tokens, sessions, sign-in) and switchboard; the screens are `worker/admin/{home,products,orders,store,shows,setup}.js` with the shared frame in `worker/admin/ui.js`. Every screen takes `(req, env, url, store, products, me, demo, tok, hint)` and every write ends in `saved(location, hint, fresh)` so the browser reads its own change. `worker/setup.js` is the readiness checks, which also connect the Stripe webhook by themselves when a key is present; `worker/stripe.js` Stripe by plain HTTPS; `worker/orders.js`, `worker/tickets.js`, `worker/refunds.js` what their names say.
-- The sample band (Lil Drummer Boi, a dog with a drum) is modelled on the best band stores: every record format and colour as its own item with the edition size, materials named on the garments, numbered prints, a drop, a pre-order, a bundle, tickets, an irregular at a discount, and the odd thing. Its pictures come from `scripts/sample-art.mjs` (the art in `scripts/sample-art/` laid onto drawn goods; needs Chrome and ffmpeg); rerun it after editing, never retouch a picture by hand. That art is not MIT: a band's store replaces it, never sells it (see LICENSE). Every shipped product carries `"sample": true` so a band can clear them in one tap.
+- The sample band (Northern Dogs) is modelled on the best band stores: every record format and colour as its own item with the edition size, materials named on the garments, numbered prints, a drop, a pre-order, a bundle, tickets, an irregular at a discount, and the odd thing. Its drawings come from `scripts/sample-art.mjs` (one hand, one palette); rerun it after editing, never hand-edit an SVG. Every shipped product carries `"sample": true` so a band can clear them in one tap.
 - `src/shopify.mjs` turns a Shopify CSV export into products, for both `npm run import` and the admin's Import screen.
 - `npm test` runs the unit tests; `npm run dev` runs the store at http://localhost:8787 with `.dev.vars` (wrangler gives it a local KV).
 
 ⚠️ **The demo runs on a real Stripe TEST key.** Checkout opens a real Stripe page and a test
 card completes a real order — nothing can move money, because the key is `sk_test_`. The cart
-carries `store.demo_banner` so nobody mistakes it for a live shop. A band's own copy sets no
-banner and shows none. `DEMO_ADMIN=1` (only in `env.demo`) opens the admin to everyone, read-only.
+carries `demo_banner` so nobody mistakes it for a live shop. A band's own copy sets no
+banner and shows none. The demo's name, words and banner live in `worker/demo.js` and apply only when
+`DEMO_ADMIN=1`; `store.json` stays "Your Band" so a band's copy starts neutral. Keep it that way. `DEMO_ADMIN=1` (only in `env.demo`) opens the admin to everyone, read-only.
 
 ⚠️ **A push does not update the demo.** Isaac reads the live demo at
 https://merch-table-demo.isaac-holze.workers.dev, so a fix that is only committed looks broken

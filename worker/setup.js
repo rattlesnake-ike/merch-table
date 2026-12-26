@@ -1,7 +1,7 @@
 /* Is this store ready to take money? One list, in plain words, with the fix next to each line — and
    where the store can do the fix itself, it does it before you see the list. Shown at /admin/setup. */
 import { stripe, keyProblem, isLiveKey, STRIPE_VERSION } from "./stripe.js";
-import { webhookSecret, rememberWebhook, ownersOf, PLACEHOLDER, siteOf, sampleIds } from "./live.js";
+import { webhookSecret, rememberWebhook, ownersOf, PLACEHOLDER, siteOf, sampleIds, UNNAMED } from "./live.js";
 
 const WEBHOOK_EVENTS = ["checkout.session.completed", "checkout.session.async_payment_succeeded"];
 
@@ -77,8 +77,11 @@ export async function setupChecks(env, url, store, hint, { fix = false, products
   const contactOk = !!email && !PLACEHOLDER.test(email);
   add("contact", "Contact address", contactOk, contactOk ? `${email} is on every page and receipt. Someone reads it, right?` : "A buyer with a problem writes here; when nobody answers, they go to their bank. Type an address a person reads.", { form: "contact" });
 
+  const named = !UNNAMED.test(store.name ?? "");
+  add("name", "Your band's name", named, named ? `${store.name}, on every page.` : "The store still says \"Your Band\". Type the real name, and pick your colours while you're there.", named ? null : { link: { href: "/admin/store", label: "Name the store" } });
+
   const samples = sampleIds(products);
-  if (samples.length) add("samples", "Sample products", false, `${samples.length} made-up products from the template are still on the table (Lil Drummer Boi). Remove them in one go; your own stay.`, { action: { label: "Remove the sample products", post: "/admin/samples" } });
+  if (samples.length) add("samples", "Sample products", false, `${samples.length} made-up products from the template are still on the table (Northern Dogs). Remove them in one go; your own stay. With a live Stripe key they can't be bought.`, { action: { label: "Remove the sample products", post: "/admin/samples" } });
 
   const host = url.hostname;
   add("domain", "Your own address", host.endsWith(".workers.dev") ? null : true, host.endsWith(".workers.dev") ? `The store answers at ${host}, which is fine to sell from. When you own a domain: on this store's settings page in Cloudflare, Domains & Routes → Add → Custom domain, and type something like shop.yourband.com. Nothing else to change; the store reconnects itself.` : `${host}. Fans and Stripe both use it.`, host.endsWith(".workers.dev") ? { link: { href: L.worker, label: "Open this store's settings in Cloudflare" } } : null);
@@ -92,7 +95,7 @@ export async function setupChecks(env, url, store, hint, { fix = false, products
 
   checks.push({ key: "coins", name: "Stablecoin payments", ok: null, detail: "Optional. Turning this on in your Stripe Dashboard costs 1.5% against 2.9% + 30¢ on cards, settles as dollars, and refunds to the buyer's wallet by itself. Expect very few people to use it." });
 
-  const ready = checks.filter((c) => ["key", "account", "orders", "contact"].includes(c.key)).every((c) => c.ok);
+  const ready = checks.filter((c) => ["key", "account", "orders", "contact", "name"].includes(c.key)).every((c) => c.ok);
   const todo = checks.filter((c) => c.ok === false).length;
   return { ready, todo, live, checks, connected };
 }

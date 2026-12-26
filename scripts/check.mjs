@@ -12,6 +12,7 @@ if (errs.length) { console.error("Fix these first:\n- " + errs.join("\n- ")); pr
 const warn = [];
 const placeholder = /(^|@)(example\.(com|org|net)|yourband|changeme)/i;
 if (!store.email || placeholder.test(store.email)) warn.push(`store.json "email" is still ${store.email ? `"${store.email}"` : "empty"}. A buyer with a problem writes here; if nobody reads it they go to their bank instead. Put a real address you check.`);
+if (!store.name?.trim() || /^your band$/i.test(store.name.trim())) warn.push(`store.json "name" is still "${store.name ?? ""}". Put the band's name there, or type it in the admin under Store.`);
 if (store.homepage && placeholder.test(store.homepage)) warn.push(`store.json "homepage" is still a placeholder (${store.homepage}).`);
 for (const p of products) {
   const sh = p.show;

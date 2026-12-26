@@ -1,5 +1,5 @@
 // Page templates. Plain functions that return HTML strings. Edit freely; nothing here is magic.
-import { esc, money, fmtDate, variantPrice, isLive, variantAvailable, pageConfig } from "./lib.mjs";
+import { esc, money, fmtDate, fmtTime, variantPrice, isLive, variantAvailable, pageConfig } from "./lib.mjs";
 
 export function shell({ store, title, description, body, path, image, jsonld, extraHead = "", products = [] }) {
   const siteUrl = store.siteUrl;
@@ -97,7 +97,7 @@ export function productPage(store, p, products) {
     <h1>${esc(p.title)}</h1>
     <p class="price big"><span data-price-display>${money(p.price, store.currency, store.locale)}</span>${p.compare_at ? ` <s class="was">${money(p.compare_at, store.currency, store.locale)}</s>` : ""}</p>
     ${p.ship_date ? `<p class="ship">Pre-order. Ships ${fmtDate(p.ship_date, store.locale)}.</p>` : ""}
-    ${!live ? `<p class="drop" data-drop>On sale ${fmtDate(p.live_at, store.locale)} at <time datetime="${esc(p.live_at)}">${esc(new Date(p.live_at).toLocaleTimeString(store.locale, { hour: "numeric", minute: "2-digit", timeZoneName: "short" }))}</time>.</p>` : ""}
+    ${!live ? `<p class="drop" data-drop>On sale ${fmtDate(p.live_at, store.locale)} at <time datetime="${esc(p.live_at)}">${esc(fmtTime(p.live_at, store.locale))}</time>.</p>` : ""}
     <form class="addform" data-add ${live && anyAvail ? "" : "hidden"}>
       <fieldset class="sizes"><legend>${one ? "" : "Size"}</legend>${variants}</fieldset>
       <div class="qty"><label for="qty">Quantity</label><input id="qty" name="qty" type="number" min="1" max="10" value="1" inputmode="numeric"></div>

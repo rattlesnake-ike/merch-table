@@ -1,11 +1,11 @@
 {
-  "name": "Lil Drummer Boi",
-  "tagline": "One dog, one drum, Christmas all year.",
-  "description": "The merch table of Lil Drummer Boi, a brindle dog from Queens with a drum, a chain and a Christmas record. A made-up store, to show you what yours could look like. Everything ships from the closet he sleeps in.",
+  "name": "Your Band",
+  "tagline": "",
+  "description": "",
   "currency": "usd",
   "locale": "en-US",
   "email": "hello@example.com",
-  "homepage": "https://example.com",
+  "homepage": "",
   "links": [
     {
       "label": "Shows",
@@ -14,16 +14,12 @@
     {
       "label": "Records",
       "url": "/#music"
-    },
-    {
-      "label": "For your dog",
-      "url": "/#dog"
     }
   ],
   "colors": {
-    "ink": "#1c1210",
-    "paper": "#f7f0e5",
-    "accent": "#a5142a"
+    "ink": "#141416",
+    "paper": "#f3f1ea",
+    "accent": "#2743d0"
   },
   "shipping": [
     {
@@ -34,7 +30,7 @@
       ],
       "amount": 600,
       "free_over": 7500,
-      "estimate": "3 to 7 business days, from Queens"
+      "estimate": "3 to 7 business days"
     },
     {
       "id": "ca",
@@ -116,23 +112,22 @@
     },
     {
       "kind": "dog",
-      "title": "For your dog"
+      "title": "For the dog"
     }
   ],
   "owners": [],
   "look": {
-    "corners": "soft",
+    "corners": "square",
     "headings": "uppercase",
-    "font": "slab"
+    "font": "system"
   },
-  "statement_descriptor": "LIL DRUMMER BOI",
+  "statement_descriptor": "",
   "terms_url": true,
-  "returns": "Wrong size, or something arrived damaged? Write to us within 30 days and we'll swap it or refund it. You cover return postage for a size swap; we cover it if it's our mistake. Records that skip get replaced, no questions. Chewed is not a manufacturing fault.",
+  "returns": "Wrong size, or something arrived damaged? Write to us within 30 days and we'll swap it or refund it. You cover return postage for a size swap; we cover it if it's our mistake. Records that skip get replaced, no questions.",
   "wallets": {
     "_comment": "Optional. Put your OWN receiving address here to take coin directly, e.g. \"btc\": \"bc1q...\". Leave empty and none of this exists.",
     "btc": "",
     "ada": "",
     "eth": ""
-  },
-  "demo_banner": "This is a demo store in Stripe TEST mode, so checkout really runs but no money moves. Pay with card 4242 4242 4242 4242, any future date, any CVC."
+  }
 }

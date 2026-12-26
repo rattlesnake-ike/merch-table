@@ -27,9 +27,26 @@ export function money(cents, currency = "usd", locale = "en-US") {
   return new Intl.NumberFormat(locale, { style: "currency", currency: currency.toUpperCase(), minimumFractionDigits: cents % 100 === 0 ? 0 : 2 }).format(cents / 100);
 }
 
+/** The clock the band wrote: "…T21:00:00-05:00" is nine at night wherever this runs, not two the next morning in UTC. */
+const offsetOf = (iso) => /([+-])(\d\d):(\d\d)$/.exec(iso.slice(10));
+const wall = (iso) => { const m = offsetOf(iso); return new Date(new Date(iso).getTime() + (m ? (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3])) * 60000 : 0)); };
+
 export function fmtDate(iso, locale = "en-US") {
-  const d = new Date(iso.length === 10 ? iso + "T12:00:00Z" : iso);
-  return d.toLocaleDateString(locale, { month: "long", day: "numeric", year: "numeric", timeZone: iso.length === 10 ? "UTC" : undefined });
+  const d = iso.length === 10 ? new Date(iso + "T12:00:00Z") : wall(iso);
+  return d.toLocaleDateString(locale, { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+}
+/** The time of day, on the band's clock, with its offset named so a fan elsewhere can work it out. */
+export function fmtTime(iso, locale = "en-US") {
+  const m = offsetOf(iso);
+  const zone = m && (m[2] !== "00" || m[3] !== "00") ? `GMT${m[1]}${Number(m[2])}${m[3] === "00" ? "" : ":" + m[3]}` : "GMT";
+  return `${wall(iso).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", timeZone: "UTC" })} ${zone}`;
+}
+/** The offset ("-05:00") a time zone has at a given wall-clock moment, daylight saving included. "" if the zone is unknown. */
+export function offsetAt(local, zone) {
+  if (!zone) return "";
+  const at = (ms) => { const n = new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "longOffset" }).formatToParts(new Date(ms)).find((p) => p.type === "timeZoneName").value.slice(3); return n || "+00:00"; };
+  const ms = (o) => (o[0] === "-" ? -1 : 1) * (Number(o.slice(1, 3)) * 60 + Number(o.slice(4, 6))) * 60000;
+  try { const t = new Date(`${local.slice(0, 16)}:00Z`).getTime(); return at(t - ms(at(t))); } catch { return ""; }
 }
 
 /** A variant's price: its own, else the product's. */
