@@ -8,7 +8,7 @@ Your band's own merch store, on your own domain, run from your phone. A cart, Ap
 
 **What it costs:** Stripe's card fee (2.9% + 30¢ on US cards) and your domain. Hosting is free on Cloudflare's plan for the traffic a band store gets, and the free plan allows commercial use.
 
-**Live demo:** https://merch-table-demo.isaac-holze.workers.dev — and the [admin the band uses](https://merch-table-demo.isaac-holze.workers.dev/admin), which you can look around without signing in. (A made-up band. Checkout runs in Stripe's test mode and nothing on the demo can be saved.)
+**Live demo:** https://merch-table-demo.isaac-holze.workers.dev — and the [admin the band uses](https://merch-table-demo.isaac-holze.workers.dev/admin), which you can look around without signing in. (The band is Lil Drummer Boi, a dog with a drum; the store is made up. Checkout runs in Stripe's test mode and nothing on the demo can be saved.)
 
 ---
 
@@ -88,14 +88,14 @@ A ticket is a product with a `show` block. Add one to `products.json` and the st
 
 ```json
 {
-  "id": "release-show-brooklyn",
-  "title": "Harbor Lights release show — Brooklyn",
+  "id": "christmas-in-july-brooklyn",
+  "title": "Christmas in July — Brooklyn",
   "price": 1800,
   "variants": [{ "id": "advance", "title": "Advance", "available": true, "stock": 120 }],
   "show": {
-    "title": "Harbor Lights release show",
+    "title": "Christmas in July",
     "venue": "The Broadway", "city": "Brooklyn, NY",
-    "date": "2026-11-13", "time": "20:00", "doors": "8pm",
+    "date": "2027-07-24", "time": "20:00", "doors": "7pm",
     "allocation": 120, "room_capacity": 250
   }
 }

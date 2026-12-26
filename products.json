@@ -1,13 +1,13 @@
 [
   {
     "sample": true,
-    "id": "release-show-brooklyn",
-    "title": "Harbor Lights release show — Brooklyn",
+    "id": "christmas-in-july-brooklyn",
+    "title": "Christmas in July — Brooklyn",
     "price": 1800,
     "kind": "shows",
-    "description": "The record comes out that morning and we play the whole thing that night, then the old ones. First 120 tickets are advance; the rest at the door if any are left. Your ticket is a code on your phone; the door is us.",
+    "description": "It is 90 degrees and he is wearing the scarf. The whole record, front to back, then whatever the room yells for. First 120 tickets are advance; the rest at the door if any are left. Your ticket is a code on your phone.",
     "images": [
-      "images/release-show-brooklyn.svg"
+      "images/christmas-in-july-brooklyn.jpg"
     ],
     "variants": [
       {
@@ -18,12 +18,12 @@
       }
     ],
     "show": {
-      "title": "Harbor Lights release show",
+      "title": "Christmas in July",
       "venue": "The Broadway",
       "city": "Brooklyn, NY",
-      "date": "2026-11-13",
+      "date": "2027-07-24",
       "time": "20:00",
-      "doors": "8pm",
+      "doors": "7pm",
       "allocation": 120,
       "room_capacity": 250,
       "venue_contact": "door@thebroadway.example"
@@ -32,13 +32,13 @@
   },
   {
     "sample": true,
-    "id": "winter-show-queens",
-    "title": "Winter show — Queens",
+    "id": "midnight-show-queens",
+    "title": "The Midnight Show — Queens",
     "price": 1500,
     "kind": "shows",
-    "description": "A home game. Two sets, a long break, the bar's good. All ages until 10.",
+    "description": "Doors at nine, on at midnight, done when the candles are. Bring a coat, the back door stays open for the dog. All ages with somebody who isn't.",
     "images": [
-      "images/winter-show-queens.svg"
+      "images/midnight-show-queens.jpg"
     ],
     "variants": [
       {
@@ -49,12 +49,12 @@
       }
     ],
     "show": {
-      "title": "Winter show",
+      "title": "The Midnight Show",
       "venue": "The Windjammer",
       "city": "Queens, NY",
-      "date": "2026-12-05",
-      "time": "20:00",
-      "doors": "7pm",
+      "date": "2027-12-11",
+      "time": "23:59",
+      "doors": "9pm",
       "allocation": 80,
       "room_capacity": 120
     },
@@ -62,55 +62,55 @@
   },
   {
     "sample": true,
-    "id": "harbor-lights-lp",
-    "title": "Harbor Lights LP (sea-glass green)",
+    "id": "loud-dog-lp",
+    "title": "Silent Night, Loud Dog LP (carpet red)",
     "price": 2800,
     "kind": "music",
-    "description": "Our second record, pressed on 140g sea-glass green vinyl at a plant in New Jersey we drove to. Limited to 500, each one numbered on the back by whoever's in the van. Gatefold sleeve, printed inner with the lyrics, download code.\n\nShips the week of the release. Order now and it goes out first.",
+    "description": "The Christmas record. Ten old songs, one new one, one dog. On 140g carpet-red vinyl, limited to 500, each one numbered on the back by hand. Gatefold sleeve, printed inner, download code.\n\nPre-order: it ships the week it comes out.",
     "images": [
-      "images/harbor-lights-lp.svg"
+      "images/loud-dog-lp.jpg"
     ],
     "variants": [
       {
-        "id": "green",
-        "title": "Sea-glass green, numbered of 500",
+        "id": "red",
+        "title": "Carpet red, numbered of 500",
         "available": true,
         "stock": 500
       }
     ],
-    "ship_date": "2026-11-13",
+    "ship_date": "2027-07-23",
     "published": "2026-09-20T12:00:00Z"
   },
   {
     "sample": true,
-    "id": "harbor-lights-lp-white",
-    "title": "Harbor Lights LP (Queens edition, lighthouse white)",
+    "id": "loud-dog-lp-gold",
+    "title": "Silent Night, Loud Dog LP (Three Kings edition, gold)",
     "price": 3000,
     "kind": "music",
-    "description": "Same record, different sleeve: the Queens edition has a second cover painted by Mariela Cruz, who did the van, and comes on lighthouse-white vinyl. 300 of these, only from this store. Gatefold, printed inner, download code.",
+    "description": "Same record, different sleeve. The Three Kings edition has him in the crown, on gold vinyl. 300 of these, only from this table.",
     "images": [
-      "images/harbor-lights-lp-white.svg"
+      "images/loud-dog-lp-gold.jpg"
     ],
     "variants": [
       {
-        "id": "white",
-        "title": "Lighthouse white, of 300",
+        "id": "gold",
+        "title": "Gold vinyl, of 300",
         "available": true,
         "stock": 300
       }
     ],
-    "ship_date": "2026-11-13",
+    "ship_date": "2027-07-23",
     "published": "2026-09-20T12:00:00Z"
   },
   {
     "sample": true,
-    "id": "harbor-lights-lp-black",
-    "title": "Harbor Lights LP (black)",
+    "id": "loud-dog-lp-black",
+    "title": "Silent Night, Loud Dog LP (black)",
     "price": 2500,
     "kind": "music",
-    "description": "The plain black one. Same 140g pressing, same gatefold, same lyrics inside, no number on the back. Repressed as long as people want it.",
+    "description": "The plain black one, with him asleep on the front. Same 140g pressing, same songs, no number on the back. Repressed as long as people want it.",
     "images": [
-      "images/harbor-lights-lp-black.svg"
+      "images/loud-dog-lp-black.jpg"
     ],
     "variants": [
       {
@@ -119,23 +119,23 @@
         "available": true
       }
     ],
-    "ship_date": "2026-11-13",
+    "ship_date": "2027-07-23",
     "published": "2026-09-20T12:00:00Z"
   },
   {
     "sample": true,
-    "id": "harbor-lights-cassette",
-    "title": "Harbor Lights cassette",
+    "id": "loud-dog-cassette",
+    "title": "Silent Night, Loud Dog cassette",
     "price": 1200,
     "kind": "music",
-    "description": "Clear shell, blue ink, J-card with the lyrics and a photo of the van at the ferry. Dubbed in real time by a man in Ridgewood who has done this since 1989. Download code inside.",
+    "description": "Red shell, the rooftop on the J-card, the words inside. Dubbed in real time, so somebody had to listen to all of it. Download code included.",
     "images": [
-      "images/harbor-lights-cassette.svg"
+      "images/loud-dog-cassette.jpg"
     ],
     "variants": [
       {
         "id": "one",
-        "title": "Clear shell",
+        "title": "Red shell",
         "available": true
       }
     ],
@@ -143,13 +143,13 @@
   },
   {
     "sample": true,
-    "id": "harbor-lights-cd",
-    "title": "Harbor Lights CD",
+    "id": "loud-dog-cd",
+    "title": "Silent Night, Loud Dog CD",
     "price": 1400,
     "kind": "music",
     "description": "For the car, the parents, and the one friend who still has a player. Cardboard sleeve, eight-page booklet.",
     "images": [
-      "images/harbor-lights-cd.svg"
+      "images/loud-dog-cd.jpg"
     ],
     "variants": [
       {
@@ -162,13 +162,13 @@
   },
   {
     "sample": true,
-    "id": "skillman-ave-7",
-    "title": "Skillman Ave 7\" (b-side unreleased)",
+    "id": "sleigh-riders-7",
+    "title": "Sleigh Riders Anthem 7\"",
     "price": 1200,
     "kind": "music",
-    "description": "The single, with a B-side that isn't on the record and isn't going online: \"Cheap Flight to Nowhere\", recorded live in the basement in one take. Mustard label, red sleeve, 250 copies.",
+    "description": "The new one. Five dirt bikes, one sleigh, no reindeer. The B-side is the same song with only the drum and the dog. Red vinyl.",
     "images": [
-      "images/skillman-ave-7.svg"
+      "images/sleigh-riders-7.jpg"
     ],
     "variants": [
       {
@@ -182,13 +182,13 @@
   },
   {
     "sample": true,
-    "id": "live-at-the-broadway",
-    "title": "Live at The Broadway 2LP",
+    "id": "live-at-midnight",
+    "title": "Live at Midnight 2LP",
     "price": 3200,
     "kind": "music",
-    "description": "Both sets from last December, straight off the desk, with the bit where the power went and the room sang the chorus anyway. 2LP black, wide-spine sleeve, a photo insert from the balcony.",
+    "description": "The whole midnight show, straight off the desk, candles and all. You can hear the exact moment he spots a squirrel. 2LP on black in a wide-spine sleeve.",
     "images": [
-      "images/live-at-the-broadway.svg"
+      "images/live-at-midnight.jpg"
     ],
     "variants": [
       {
@@ -201,18 +201,18 @@
   },
   {
     "sample": true,
-    "id": "northern-dogs-lp",
-    "title": "Northern Dogs LP (repress, dog-brown)",
+    "id": "first-noel-lp",
+    "title": "The First Noel LP (repress, parchment)",
     "price": 2600,
     "kind": "music",
-    "description": "The first record, back after three years out of print. Dog-brown vinyl this time, same sleeve, the lyric sheet corrected (sorry about \"breathe\").",
+    "description": "The first record, back after three years out of print. Parchment vinyl this time, with the woodcut sleeve it always should have had.",
     "images": [
-      "images/northern-dogs-lp.svg"
+      "images/first-noel-lp.jpg"
     ],
     "variants": [
       {
         "id": "one",
-        "title": "Dog-brown vinyl",
+        "title": "Parchment vinyl",
         "available": true
       }
     ],
@@ -224,10 +224,10 @@
     "title": "Dog logo tee",
     "price": 3500,
     "kind": "apparel",
-    "description": "The dog, on the chest, on a natural Comfort Colors 1717 — heavyweight 6.1 oz cotton, garment-dyed, boxy. Printed by hand in Ridgewood. Runs true to size; the 2XL and 3XL cost us more, so they cost you $3 more. Back print says where we're from.",
+    "description": "The dog, the drum, the chain, full colour on the chest of a natural Comfort Colors 1717, a heavyweight 6.1 oz cotton, garment-dyed and boxy. True to size; 2XL and 3XL cost us $3 more, so they cost you $3 more. His name's on the back, in case he gets lost.",
     "images": [
-      "images/dog-logo-tee.svg",
-      "images/dog-logo-tee-back.svg"
+      "images/dog-logo-tee.jpg",
+      "images/dog-logo-tee-back.jpg"
     ],
     "variants": [
       {
@@ -267,14 +267,14 @@
   },
   {
     "sample": true,
-    "id": "harbor-lights-tour-tee",
-    "title": "Harbor Lights tour tee (dates on the back)",
+    "id": "rooftop-tour-tee",
+    "title": "Go Tell It tour tee (dates on the back)",
     "price": 3500,
     "kind": "apparel",
-    "description": "We read the comments and we know some of you want the dates on the back. This one's for you. Lighthouse on the front, every date of the fall run on the back, on a black Comfort Colors 1717.",
+    "description": "Him on the roof at sunrise on the front, every date of the December run on the back. On a black Comfort Colors 1717, a heavyweight 6.1 oz cotton, garment-dyed and boxy. True to size; 2XL and 3XL cost us $3 more, so they cost you $3 more.",
     "images": [
-      "images/harbor-lights-tour-tee.svg",
-      "images/harbor-lights-tour-tee-back.svg"
+      "images/rooftop-tour-tee.jpg",
+      "images/rooftop-tour-tee-back.jpg"
     ],
     "variants": [
       {
@@ -314,13 +314,13 @@
   },
   {
     "sample": true,
-    "id": "get-in-tee",
-    "title": "Get In tee",
+    "id": "woodcut-tee",
+    "title": "Woodcut tee",
     "price": 3500,
     "kind": "apparel",
-    "description": "The van, and the two words we say most. Sand Comfort Colors 1717, two-colour print.",
+    "description": "The First Noel woodcut in one ink, cream on navy. The quiet one. On a Comfort Colors 1717, a heavyweight 6.1 oz cotton, garment-dyed and boxy. True to size; 2XL and 3XL cost us $3 more, so they cost you $3 more.",
     "images": [
-      "images/get-in-tee.svg"
+      "images/woodcut-tee.jpg"
     ],
     "variants": [
       {
@@ -360,13 +360,13 @@
   },
   {
     "sample": true,
-    "id": "lighthouse-long-sleeve",
-    "title": "Lighthouse long sleeve",
+    "id": "night-watch-long-sleeve",
+    "title": "Night Watch long sleeve",
     "price": 3800,
     "kind": "apparel",
-    "description": "Night-blue Comfort Colors 6014, the lighthouse on the chest, the beam running down the left sleeve. Goes on sale the night of the release show, here, at nine.",
+    "description": "Seen from the roof across the street, in night-vision green, on a black Comfort Colors 6014. Goes on sale the day of the July show, here, at six.",
     "images": [
-      "images/lighthouse-long-sleeve.svg"
+      "images/night-watch-long-sleeve.jpg"
     ],
     "variants": [
       {
@@ -395,18 +395,18 @@
         "available": true
       }
     ],
-    "live_at": "2026-11-13T21:00:00-05:00",
+    "live_at": "2027-07-24T18:00:00-04:00",
     "published": "2026-10-08T12:00:00Z"
   },
   {
     "sample": true,
-    "id": "van-hoodie",
-    "title": "Van hoodie",
+    "id": "poolside-hoodie",
+    "title": "Poolside hoodie",
     "price": 6500,
     "kind": "apparel",
-    "description": "The van, embroidered, on an Independent Trading Co. heavyweight pullover — 10 oz fleece, warm enough for load-out in February. The embroidery is 9,000 stitches; we counted once.",
+    "description": "He went to California for Christmas once and we never heard the end of it. Pine-green 10 oz heavyweight pullover, warm enough for load-out in February.",
     "images": [
-      "images/van-hoodie.svg"
+      "images/poolside-hoodie.jpg"
     ],
     "variants": [
       {
@@ -439,13 +439,13 @@
   },
   {
     "sample": true,
-    "id": "nobody-walks-crewneck",
-    "title": "Nobody Walks in Queens crewneck",
+    "id": "loud-dog-crewneck",
+    "title": "Silent Night, Loud Dog crewneck",
     "price": 4800,
     "kind": "apparel",
-    "description": "A line from the song, in big letters, on a mustard Independent crewneck. Nobody does. We drive everywhere.",
+    "description": "Four words, big letters, red crewneck. Read it out loud and you've done the chorus.",
     "images": [
-      "images/nobody-walks-crewneck.svg"
+      "images/loud-dog-crewneck.jpg"
     ],
     "variants": [
       {
@@ -478,13 +478,13 @@
   },
   {
     "sample": true,
-    "id": "kids-dog-tee",
-    "title": "Kids' dog tee",
+    "id": "kids-snowman-tee",
+    "title": "Kids' snowman tee",
     "price": 2500,
     "kind": "apparel",
-    "description": "The dog, smaller, on a pink Rabbit Skins fine-jersey tee. For the ones who came to soundcheck.",
+    "description": "The dog and his snowman, on a sky-blue fine-jersey tee. For the ones who came to soundcheck.",
     "images": [
-      "images/kids-dog-tee.svg"
+      "images/kids-snowman-tee.jpg"
     ],
     "variants": [
       {
@@ -517,13 +517,13 @@
   },
   {
     "sample": true,
-    "id": "harbor-socks",
-    "title": "Harbor socks",
+    "id": "scarf-socks",
+    "title": "Scarf socks",
     "price": 1600,
     "kind": "apparel",
-    "description": "Blue stripes, combed cotton, knitted in North Carolina. One size fits roughly everyone in the band, which covers 7 to 13.",
+    "description": "The pattern off his scarf, on your feet. Combed cotton, one size fits roughly 7 to 13. He has asked us to point out that he needs four.",
     "images": [
-      "images/harbor-socks.svg"
+      "images/scarf-socks.jpg"
     ],
     "variants": [
       {
@@ -541,9 +541,9 @@
     "price": 1500,
     "compare_at": 3500,
     "kind": "apparel",
-    "description": "The print's a bit off-centre, or there's a smudge, or the label went in sideways. Same shirt otherwise. All sales final, and we'll tell you which flaw yours has if you ask.",
+    "description": "The print's a bit crooked, or there's a smudge, or somebody chewed the label. Same shirt otherwise. All sales final, and we'll tell you which flaw yours has if you ask.",
     "images": [
-      "images/dog-logo-tee-irregular.svg"
+      "images/dog-logo-tee-irregular.jpg"
     ],
     "variants": [
       {
@@ -569,13 +569,13 @@
   },
   {
     "sample": true,
-    "id": "harbor-cap",
-    "title": "Harbor cap",
+    "id": "drum-cap",
+    "title": "Drum cap",
     "price": 3000,
     "kind": "hats",
-    "description": "Unstructured six-panel dad hat, bio-washed chino twill, brass buckle. The dog, embroidered small. Natural.",
+    "description": "Six-panel dad hat in natural washed cotton, brass buckle, the red drum embroidered on the front.",
     "images": [
-      "images/harbor-cap.svg"
+      "images/drum-cap.jpg"
     ],
     "variants": [
       {
@@ -592,9 +592,9 @@
     "title": "Dog rope hat",
     "price": 3800,
     "kind": "hats",
-    "description": "Night-blue Richardson 256 with the rope across the brim. The dog in white thread. Flat bill; yes, you can bend it.",
+    "description": "Navy, with the rope across the brim and the woodcut dog in cream. Flat bill; yes, you can bend it.",
     "images": [
-      "images/dog-rope-hat.svg"
+      "images/dog-rope-hat.jpg"
     ],
     "variants": [
       {
@@ -607,13 +607,13 @@
   },
   {
     "sample": true,
-    "id": "northern-beanie",
-    "title": "Northern beanie",
+    "id": "loud-dog-beanie",
+    "title": "Loud Dog beanie",
     "price": 2800,
     "kind": "hats",
-    "description": "Cuffed acrylic beanie, night blue, NORTHERN across the cuff. Made for the river wind at the ferry.",
+    "description": "Red cuffed beanie, LOUD DOG across the cuff, a pom-pom he has been told not to touch.",
     "images": [
-      "images/northern-beanie.svg"
+      "images/loud-dog-beanie.jpg"
     ],
     "variants": [
       {
@@ -626,13 +626,13 @@
   },
   {
     "sample": true,
-    "id": "harbor-bucket-hat",
-    "title": "Harbor bucket hat",
+    "id": "paisley-bucket-hat",
+    "title": "Paisley bucket hat",
     "price": 3200,
     "kind": "hats",
-    "description": "Sand cotton twill bucket hat, the dog on the front, a lighthouse on the back brim. Two sizes because heads are not one size.",
+    "description": "Cut from the same black paisley as the thing on his head. Two sizes because heads are not one size.",
     "images": [
-      "images/harbor-bucket-hat.svg"
+      "images/paisley-bucket-hat.jpg"
     ],
     "variants": [
       {
@@ -650,13 +650,13 @@
   },
   {
     "sample": true,
-    "id": "fall-tour-poster",
-    "title": "Fall tour 2026 screen print",
+    "id": "rooftop-poster",
+    "title": "Go Tell It screen print",
     "price": 3000,
     "kind": "prints",
-    "description": "Three-colour screen print by Mariela Cruz, 18\" × 24\" on French Paper, numbered of 150. The lighthouse, the dates, the blue. Ships rolled in a tube.",
+    "description": "Him on the roof at sunrise. 18\" × 24\" on heavy stock, numbered of 150. Ships rolled in a tube.",
     "images": [
-      "images/fall-tour-poster.svg"
+      "images/rooftop-poster.jpg"
     ],
     "variants": [
       {
@@ -670,13 +670,13 @@
   },
   {
     "sample": true,
-    "id": "release-show-poster",
-    "title": "Release show poster (signed, numbered of 60)",
+    "id": "christmas-in-july-poster",
+    "title": "Christmas in July poster (paw-signed, numbered of 60)",
     "price": 4000,
     "kind": "prints",
-    "description": "The poster for November 13 at The Broadway, 18\" × 24\", signed by all five of us and numbered of 60. The rest go on the merch table that night, so this is most of them.",
+    "description": "The poster for July 24 at The Broadway, 18\" × 24\", numbered of 60 and signed with an actual paw. The rest go on the table that night, so this is most of them.",
     "images": [
-      "images/release-show-poster.svg"
+      "images/christmas-in-july-poster.jpg"
     ],
     "variants": [
       {
@@ -690,18 +690,18 @@
   },
   {
     "sample": true,
-    "id": "lighthouse-riso",
-    "title": "Lighthouse risograph print",
+    "id": "first-noel-riso",
+    "title": "The First Noel risograph print",
     "price": 2000,
     "kind": "prints",
-    "description": "11\" × 17\" two-colour riso (pink and blue, slightly misregistered on purpose) on 80 lb cover stock. Unlimited, so it stays $20.",
+    "description": "17\" × 11\", two-colour riso on 80 lb cover stock, slightly misregistered on purpose. Unlimited, so it stays $20.",
     "images": [
-      "images/lighthouse-riso.svg"
+      "images/first-noel-riso.jpg"
     ],
     "variants": [
       {
         "id": "one",
-        "title": "11 × 17",
+        "title": "17 × 11",
         "available": true
       }
     ],
@@ -713,9 +713,9 @@
     "title": "Enamel pin set",
     "price": 1400,
     "kind": "accessories",
-    "description": "Three hard-enamel pins — the dog, the van, the lighthouse — on a backing card, with rubber clutches so they don't end up on the floor of the venue.",
+    "description": "Three hard-enamel pins (the dog, the drum, the tag) on a backing card, with rubber clutches so they don't end up on the floor of the venue.",
     "images": [
-      "images/enamel-pin-set.svg"
+      "images/enamel-pin-set.jpg"
     ],
     "variants": [
       {
@@ -732,9 +732,9 @@
     "title": "Dog patch",
     "price": 700,
     "kind": "accessories",
-    "description": "Woven, 3\" across, iron-on backing. Sand with the dog in black.",
+    "description": "Woven, 3\" across, iron-on backing. The woodcut dog on navy with a red edge.",
     "images": [
-      "images/dog-patch.svg"
+      "images/dog-patch.jpg"
     ],
     "variants": [
       {
@@ -751,14 +751,14 @@
     "title": "Sticker pack",
     "price": 800,
     "kind": "accessories",
-    "description": "Six vinyl stickers for the price of four: the dog, the van, the lighthouse, the wordmark, and two we're not telling you about. Weatherproof, so the one on the van has been there two winters.",
+    "description": "Five vinyl stickers for the price of three: three dogs, the drum and the name. Weatherproof, and so far chew-resistant.",
     "images": [
-      "images/sticker-pack.svg"
+      "images/sticker-pack.jpg"
     ],
     "variants": [
       {
         "id": "one",
-        "title": "Six stickers",
+        "title": "Five stickers",
         "available": true
       }
     ],
@@ -766,13 +766,13 @@
   },
   {
     "sample": true,
-    "id": "keychain-opener",
-    "title": "Keychain bottle opener",
+    "id": "dog-tag-opener",
+    "title": "Dog tag bottle opener",
     "price": 1000,
     "kind": "accessories",
-    "description": "Black steel, the dog etched on one side, opens a bottle on the other. Fits in the coin pocket.",
+    "description": "A steel tag like the two on his chain. Opens a bottle at the bottom end. Fits in the coin pocket.",
     "images": [
-      "images/keychain-opener.svg"
+      "images/dog-tag-opener.jpg"
     ],
     "variants": [
       {
@@ -785,13 +785,13 @@
   },
   {
     "sample": true,
-    "id": "canvas-tote",
-    "title": "Canvas tote",
+    "id": "woodcut-tote",
+    "title": "Woodcut tote",
     "price": 1800,
     "kind": "unusual",
-    "description": "12 oz natural cotton canvas, 15\" × 16\" with a 4\" gusset, long enough handles for a shoulder. Carries two records and a six-pack; we tested.",
+    "description": "12 oz natural cotton canvas with the woodcut in navy, handles long enough for a shoulder. Carries two records and a bag of kibble; we tested.",
     "images": [
-      "images/canvas-tote.svg"
+      "images/woodcut-tote.jpg"
     ],
     "variants": [
       {
@@ -805,12 +805,12 @@
   {
     "sample": true,
     "id": "felt-pennant",
-    "title": "Felt pennant",
+    "title": "Loud Dog felt pennant",
     "price": 2900,
     "kind": "unusual",
-    "description": "9\" × 27\" sea-glass green wool felt, NORTHERN DOGS · QUEENS NY printed in black, made by Oxford Pennant in Buffalo. For the wall above the turntable.",
+    "description": "9\" × 27\" red wool felt, LOUD DOG in cream, him in the corner. For the wall above the turntable.",
     "images": [
-      "images/felt-pennant.svg"
+      "images/felt-pennant.jpg"
     ],
     "variants": [
       {
@@ -823,13 +823,13 @@
   },
   {
     "sample": true,
-    "id": "queens-tea-towel",
-    "title": "Queens tea towel",
+    "id": "woodcut-tea-towel",
+    "title": "Woodcut tea towel",
     "price": 1500,
     "kind": "unusual",
-    "description": "A hand-drawn map of our bit of Queens on a 22\" × 17\" flour-sack cotton towel: the practice space, the ferry, the three bars, the dog park. Dries dishes.",
+    "description": "The woodcut in Christmas red on a 22\" × 17\" flour-sack cotton towel. Dries dishes. Do not dry the dog with it; it isn't big enough.",
     "images": [
-      "images/queens-tea-towel.svg"
+      "images/woodcut-tea-towel.jpg"
     ],
     "variants": [
       {
@@ -842,13 +842,13 @@
   },
   {
     "sample": true,
-    "id": "harbor-incense",
-    "title": "Harbor incense and holder",
+    "id": "frankincense",
+    "title": "Frankincense and holder",
     "price": 1600,
     "kind": "unusual",
-    "description": "Twenty sticks of cedar-and-salt incense made for us by a shop in Hudson, with a sand-coloured ceramic holder. The practice space smells like this now.",
+    "description": "Twenty sticks and a brass-coloured holder. One of the three gifts; we're out of myrrh and we're keeping the gold.",
     "images": [
-      "images/harbor-incense.svg"
+      "images/frankincense.jpg"
     ],
     "variants": [
       {
@@ -865,9 +865,9 @@
     "title": "Pair of dice",
     "price": 1200,
     "kind": "unusual",
-    "description": "One cream, one black, 19 mm, the dog where the one should be. For the long drives. Named after the song; the song is named after the drives.",
+    "description": "One cream, one red, 19 mm, the dog where the one should be. For the bus.",
     "images": [
-      "images/pair-of-dice.svg"
+      "images/pair-of-dice.jpg"
     ],
     "variants": [
       {
@@ -880,13 +880,13 @@
   },
   {
     "sample": true,
-    "id": "harbor-lights-slipmat",
-    "title": "Harbor Lights slipmat",
+    "id": "first-noel-slipmat",
+    "title": "First Noel slipmat",
     "price": 2000,
     "kind": "unusual",
-    "description": "12\" felt slipmat, night blue, the lighthouse in the middle so it sweeps the room when the record spins.",
+    "description": "12\" felt slipmat, the woodcut in cream on navy, so he chases the star at 33⅓.",
     "images": [
-      "images/harbor-lights-slipmat.svg"
+      "images/first-noel-slipmat.jpg"
     ],
     "variants": [
       {
@@ -899,13 +899,13 @@
   },
   {
     "sample": true,
-    "id": "can-cooler",
-    "title": "Fall tour can cooler",
+    "id": "poolside-can-cooler",
+    "title": "Poolside can cooler",
     "price": 500,
     "kind": "unusual",
-    "description": "Mustard neoprene, holds a 12 oz can, the van on one side. Five dollars; take two.",
+    "description": "Pine-green neoprene, holds a 12 oz can, him by the pool on one side. Five dollars; take two.",
     "images": [
-      "images/can-cooler.svg"
+      "images/poolside-can-cooler.jpg"
     ],
     "variants": [
       {
@@ -918,13 +918,13 @@
   },
   {
     "sample": true,
-    "id": "lyric-zine",
-    "title": "Lyrics & Photos 2019–2026 (zine)",
+    "id": "words-and-pictures-zine",
+    "title": "Words and Pictures (zine)",
     "price": 1400,
     "kind": "unusual",
-    "description": "64 pages, saddle-stitched, every lyric from both records and the single, with photos from the van's glovebox. Printed in Queens in an edition of 300.",
+    "description": "64 pages, saddle-stitched: the words to every song, and pictures of him looking serious. An edition of 300.",
     "images": [
-      "images/lyric-zine.svg"
+      "images/words-and-pictures-zine.jpg"
     ],
     "variants": [
       {
@@ -938,13 +938,13 @@
   },
   {
     "sample": true,
-    "id": "harbor-mug",
-    "title": "Harbor mug",
+    "id": "dog-mug",
+    "title": "Dog mug",
     "price": 1600,
     "kind": "unusual",
     "description": "11 oz stoneware, the dog on one side, your coffee on the inside. Dishwasher fine.",
     "images": [
-      "images/harbor-mug.svg"
+      "images/dog-mug.jpg"
     ],
     "variants": [
       {
@@ -961,9 +961,9 @@
     "title": "Dog bandana",
     "price": 1800,
     "kind": "dog",
-    "description": "For the actual dog. Red cotton, the dog on the dog, ties at the neck. Three sizes; measure the neck and add a hand.",
+    "description": "For the actual dog. Black paisley cotton like his, ties at the neck or, if yours allows it, the head. Three sizes; measure and add a hand.",
     "images": [
-      "images/dog-bandana.svg"
+      "images/dog-bandana.jpg"
     ],
     "variants": [
       {
@@ -986,13 +986,13 @@
   },
   {
     "sample": true,
-    "id": "walks-leash",
-    "title": "Walks leash",
+    "id": "drum-strap-leash",
+    "title": "Drum-strap leash",
     "price": 3400,
     "kind": "dog",
-    "description": "6 ft mustard climbing rope, brass clip, a leather tab stamped WALKS. Made by a rope shop in Vermont. Holds a 90 lb dog; we have one.",
+    "description": "6 ft of brown leather cut like the strap that holds his drum, gold stitching, brass clip. Holds a 90 lb dog; we have one.",
     "images": [
-      "images/walks-leash.svg"
+      "images/drum-strap-leash.jpg"
     ],
     "variants": [
       {
@@ -1005,38 +1005,38 @@
   },
   {
     "sample": true,
-    "id": "harbor-lights-bundle",
-    "title": "Harbor Lights bundle: LP + tee",
+    "id": "loud-dog-bundle",
+    "title": "Loud Dog bundle: LP + tee",
     "price": 5800,
     "kind": "music",
     "description": "The record in the colour you pick and the dog tee in your size, for $5 less than apart. Ships together when the record does.",
     "images": [
-      "images/harbor-lights-bundle.svg"
+      "images/loud-dog-bundle.jpg"
     ],
     "variants": [
       {
-        "id": "green-s",
-        "title": "Green LP + tee S",
+        "id": "red-s",
+        "title": "Red LP + tee S",
         "available": true
       },
       {
-        "id": "green-m",
-        "title": "Green LP + tee M",
+        "id": "red-m",
+        "title": "Red LP + tee M",
         "available": true
       },
       {
-        "id": "green-l",
-        "title": "Green LP + tee L",
+        "id": "red-l",
+        "title": "Red LP + tee L",
         "available": true
       },
       {
-        "id": "green-xl",
-        "title": "Green LP + tee XL",
+        "id": "red-xl",
+        "title": "Red LP + tee XL",
         "available": true
       },
       {
-        "id": "green-2xl",
-        "title": "Green LP + tee 2XL",
+        "id": "red-2xl",
+        "title": "Red LP + tee 2XL",
         "available": true
       },
       {
@@ -1067,15 +1067,15 @@
     ],
     "bundle": [
       {
-        "product": "harbor-lights-lp",
-        "variant": "green"
+        "product": "loud-dog-lp",
+        "variant": "red"
       },
       {
         "product": "dog-logo-tee",
         "variant": "*"
       }
     ],
-    "ship_date": "2026-11-13",
+    "ship_date": "2027-07-23",
     "published": "2026-09-20T12:00:00Z"
   }
 ]

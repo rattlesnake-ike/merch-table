@@ -78,7 +78,7 @@ export async function setupChecks(env, url, store, hint, { fix = false, products
   add("contact", "Contact address", contactOk, contactOk ? `${email} is on every page and receipt. Someone reads it, right?` : "A buyer with a problem writes here; when nobody answers, they go to their bank. Type an address a person reads.", { form: "contact" });
 
   const samples = sampleIds(products);
-  if (samples.length) add("samples", "Sample products", false, `${samples.length} made-up products from the template are still on the table (Northern Dogs). Remove them in one go; your own stay.`, { action: { label: "Remove the sample products", post: "/admin/samples" } });
+  if (samples.length) add("samples", "Sample products", false, `${samples.length} made-up products from the template are still on the table (Lil Drummer Boi). Remove them in one go; your own stay.`, { action: { label: "Remove the sample products", post: "/admin/samples" } });
 
   const host = url.hostname;
   add("domain", "Your own address", host.endsWith(".workers.dev") ? null : true, host.endsWith(".workers.dev") ? `The store answers at ${host}, which is fine to sell from. When you own a domain: on this store's settings page in Cloudflare, Domains & Routes → Add → Custom domain, and type something like shop.yourband.com. Nothing else to change; the store reconnects itself.` : `${host}. Fans and Stripe both use it.`, host.endsWith(".workers.dev") ? { link: { href: L.worker, label: "Open this store's settings in Cloudflare" } } : null);

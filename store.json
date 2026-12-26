@@ -1,16 +1,12 @@
 {
-  "name": "Northern Dogs",
-  "tagline": "Records, shirts and the odd thing, straight from the van.",
-  "description": "The official merch table of Northern Dogs, a five-piece from Sunnyside, Queens. Everything here ships from our own closet; a person packs it and a person answers the email.",
+  "name": "Lil Drummer Boi",
+  "tagline": "One dog, one drum, Christmas all year.",
+  "description": "The merch table of Lil Drummer Boi, a brindle dog from Queens with a drum, a chain and a Christmas record. A made-up store, to show you what yours could look like. Everything ships from the closet he sleeps in.",
   "currency": "usd",
   "locale": "en-US",
   "email": "hello@example.com",
   "homepage": "https://example.com",
   "links": [
-    {
-      "label": "Bandcamp",
-      "url": "https://northerndogs.bandcamp.com"
-    },
     {
       "label": "Shows",
       "url": "/#shows"
@@ -18,12 +14,16 @@
     {
       "label": "Records",
       "url": "/#music"
+    },
+    {
+      "label": "For your dog",
+      "url": "/#dog"
     }
   ],
   "colors": {
-    "ink": "#141416",
-    "paper": "#f3f1ea",
-    "accent": "#2743d0"
+    "ink": "#1c1210",
+    "paper": "#f7f0e5",
+    "accent": "#a5142a"
   },
   "shipping": [
     {
@@ -116,18 +116,18 @@
     },
     {
       "kind": "dog",
-      "title": "For the dog"
+      "title": "For your dog"
     }
   ],
   "owners": [],
   "look": {
-    "corners": "square",
+    "corners": "soft",
     "headings": "uppercase",
-    "font": "system"
+    "font": "slab"
   },
-  "statement_descriptor": "NORTHERN DOGS",
+  "statement_descriptor": "LIL DRUMMER BOI",
   "terms_url": true,
-  "returns": "Wrong size, or something arrived damaged? Write to us within 30 days and we'll swap it or refund it. You cover return postage for a size swap; we cover it if it's our mistake. Records that skip get replaced, no questions.",
+  "returns": "Wrong size, or something arrived damaged? Write to us within 30 days and we'll swap it or refund it. You cover return postage for a size swap; we cover it if it's our mistake. Records that skip get replaced, no questions. Chewed is not a manufacturing fault.",
   "wallets": {
     "_comment": "Optional. Put your OWN receiving address here to take coin directly, e.g. \"btc\": \"bc1q...\". Leave empty and none of this exists.",
     "btc": "",

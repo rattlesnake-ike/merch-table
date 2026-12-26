@@ -98,7 +98,7 @@ export async function showsScreen(req, env, url, store, products, me, demo, tok,
 
 function showFields(p, store) {
   const sh = p?.show ?? {};
-  return `${field("title", "The show", text("title", sh.title ?? p?.title ?? "", 'required maxlength="120" placeholder="Harbor Lights release show"'))}
+  return `${field("title", "The show", text("title", sh.title ?? p?.title ?? "", 'required maxlength="120" placeholder="Christmas in July"'))}
     <div class="two">${field("venue", "Room", text("venue", sh.venue ?? "", 'placeholder="The Broadway"'))}${field("city", "City", text("city", sh.city ?? "", 'placeholder="Brooklyn, NY"'))}</div>
     <div class="two">${field("date", "Date", `<input id="date" name="date" type="date" value="${escapeHtml(sh.date ?? "")}" required>`)}${field("time", "Starts", `<input id="time" name="time" type="time" value="${escapeHtml(sh.time ?? "")}">`)}</div>
     <div class="two">${field("doors", "Doors", text("doors", sh.doors ?? "", 'placeholder="8pm"'), "as written on the ticket")}${field("price", "Ticket price", `<div class="money"><span>${currencySign(store)}</span><input id="price" name="price" inputmode="decimal" value="${p ? ((p.variants[0]?.price ?? p.price) / 100).toFixed(2) : ""}" required placeholder="18"></div>`)}</div>
